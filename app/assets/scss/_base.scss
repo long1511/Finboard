@@ -1,0 +1,221 @@
+@use 'abstracts' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color $transition, color $transition;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @include up(md) {
+    --gutter: 24px;
+  }
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+.num {
+  @include tabular;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.page {
+  padding-block: 24px 48px;
+  display: grid;
+  // minmax(0, 1fr): grid items default to min-width: auto, which would let a
+  // wide table stretch the whole page instead of scrolling inside its wrapper
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  @include up(md) {
+    padding-block: 32px 64px;
+    gap: 28px;
+  }
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+
+  p {
+    color: var(--text-2);
+    margin-top: 6px;
+  }
+}
+
+.panel {
+  @include card;
+  padding: 16px;
+
+  @include up(md) {
+    padding: 20px 24px;
+  }
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+// Shared form controls
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.field__error {
+  font-size: 0.8rem;
+  color: var(--down);
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+.input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color $transition, box-shadow $transition;
+
+  &:hover {
+    border-color: var(--text-3);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--down);
+  }
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+
+  &--warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  &--error {
+    background: var(--down-soft);
+    color: var(--down);
+  }
+
+  &--success {
+    background: var(--up-soft);
+    color: var(--up);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

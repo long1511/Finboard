@@ -1,0 +1,5 @@
+// Global stylesheet entry (registered in nuxt.config `css`).
+// `abstracts` is injected automatically, so it is not @use'd here.
+@use 'tokens';
+@use 'base';
+@use 'transitions';

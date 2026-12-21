@@ -1,0 +1,60 @@
+{
+  "name": "finboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Crypto market & portfolio dashboard built with Nuxt 4, Vue 3, TypeScript, Pinia and SCSS",
+  "author": "Truong Hoang Long",
+  "license": "MIT",
+  "keywords": [
+    "nuxt",
+    "vue",
+    "typescript",
+    "pinia",
+    "scss",
+    "crypto",
+    "portfolio",
+    "dashboard"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "lighthouse": "lhci collect && lhci assert"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^1.0.4",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
+    "sass": "^1.109.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
+  }
+}

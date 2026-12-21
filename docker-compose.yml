@@ -1,0 +1,8 @@
+services:
+  finboard:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      - NUXT_COINGECKO_API_KEY=${NUXT_COINGECKO_API_KEY:-}
+    restart: unless-stopped

@@ -125,6 +125,8 @@ button {
 
 .panel {
   @include card;
+  // Never let wide content (tables, charts) stretch a panel placed in a grid or flex layout
+  min-width: 0;
   padding: 16px;
 
   @include up(md) {

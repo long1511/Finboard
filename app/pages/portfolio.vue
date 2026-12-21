@@ -412,6 +412,7 @@ function clearAll() {
 
 .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 
   @include up(xl) {

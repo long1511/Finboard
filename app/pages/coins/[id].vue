@@ -402,6 +402,7 @@ function onSaved() {
 
 .layout-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 
   @include up(lg) {
@@ -421,7 +422,8 @@ function onSaved() {
 
 .perf {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  // Wraps onto a second row on narrow screens instead of forcing 5 columns
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;

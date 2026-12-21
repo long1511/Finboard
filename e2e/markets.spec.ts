@@ -32,8 +32,12 @@ test.describe('Markets page', () => {
 
   test('search filters by name or symbol', async ({ page }) => {
     await page.goto('/')
-    await page.getByPlaceholder('Search by name or symbol').fill('doge')
-    await expect(rows(page)).toHaveCount(1)
+    const search = page.getByPlaceholder('Search by name or symbol')
+    // Typing before Vue has hydrated the SSR input is not picked up by v-model, so retry until it is
+    await expect(async () => {
+      await search.fill('doge')
+      await expect(rows(page)).toHaveCount(1, { timeout: 1_000 })
+    }).toPass()
     await expect(rows(page).first()).toContainText('Dogecoin')
 
     await page.getByPlaceholder('Search by name or symbol').fill('zzzz-no-match')

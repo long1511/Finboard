@@ -3,6 +3,7 @@
 ![Lighthouse performance](https://img.shields.io/badge/Lighthouse_performance-91--96-brightgreen)
 ![Accessibility](https://img.shields.io/badge/Accessibility-100-brightgreen)
 ![SEO](https://img.shields.io/badge/SEO-100-brightgreen)
+![CI](https://github.com/long1511/Finboard/actions/workflows/ci.yml/badge.svg)
 ![Tests](https://img.shields.io/badge/tests-122_unit_%2B_38_e2e-blue)
 ![WCAG](https://img.shields.io/badge/axe-0_WCAG_AA_violations-blue)
 
@@ -18,7 +19,7 @@ audits and a Lighthouse performance budget in CI.
 | --- | --- | --- |
 | ![Coin page](docs/screenshots/coin.png) | ![Portfolio](docs/screenshots/portfolio.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-> **Live demo:** _add your deployment URL here_ · Open `/portfolio?demo=1` to load a sample portfolio.
+> **Live demo:** https://finboard-five-chi.vercel.app · [Sample portfolio](https://finboard-five-chi.vercel.app/portfolio?demo=1)
 
 ---
 
